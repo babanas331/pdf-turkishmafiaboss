@@ -6,6 +6,8 @@
 
 <p align="center"><b>Herhangi bir PDF'te paragrafa tıkla, yeniden yaz, bitti. Ücretsiz, çevrimdışı, filigransız, hesapsız.</b></p>
 
+<p align="center"><a href="https://github.com/babanas331/pdf-turkishmafiaboss/releases/latest"><b>⬇️ Windows için indir (taşınabilir .zip)</b></a></p>
+
 ## Neden bunu kullanmalısın?
 
 - 💸 **Ücretsiz ve açık kaynak.** Çoğu PDF programında "metni düzenle" aboneliğe bağlı. Burada bedava, filigran ya da üyelik yok.

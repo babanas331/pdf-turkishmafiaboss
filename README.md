@@ -6,6 +6,8 @@
 
 <p align="center"><b>Click a paragraph in any PDF, retype it, done. Free, offline, no watermark, no account.</b></p>
 
+<p align="center"><a href="https://github.com/babanas331/pdf-turkishmafiaboss/releases/latest"><b>⬇️ Download for Windows (portable .zip)</b></a></p>
+
 ## Why use it?
 
 - 💸 **Free and open source.** The "edit text" button in most PDF apps is behind a subscription. Here it is free, with no watermark and no sign-up.
