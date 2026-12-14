@@ -1,0 +1,15 @@
+/* Belge gorunumu: editorde ve PDF'e aktarirken ayni (sayfa yazi tipi/aralik/tablo) */
+.wdoc { font-family: Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size: 11pt; line-height: 1.15; color: #000; overflow-wrap: break-word; }
+.wdoc p { margin: 0 0 8pt; }
+.wdoc h1, .wdoc h2, .wdoc h3 { font-weight: 700; line-height: 1.15; margin: 12pt 0 6pt; }
+.wdoc h1 { font-size: 20pt; }
+.wdoc h2 { font-size: 16pt; }
+.wdoc h3 { font-size: 13pt; }
+.wdoc ul, .wdoc ol { margin: 0 0 8pt; padding-left: 36pt; }
+.wdoc li { margin: 0; }
+.wdoc table { border-collapse: collapse; width: 100%; margin: 0 0 8pt; table-layout: fixed; }
+.wdoc td, .wdoc th { border: 1px solid #8a8a8a; padding: 3pt 5.4pt; vertical-align: top; font-weight: inherit; text-align: inherit; }
+.wdoc td p, .wdoc th p { margin: 0; }
+.wdoc img { max-width: 100%; height: auto; }
+.wdoc a { color: #0563c1; text-decoration: underline; }
+.wdoc blockquote { margin: 0 0 8pt 24pt; }

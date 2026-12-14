@@ -1,0 +1,18 @@
+/* Çevir / Özet / Oku paneli ve kelime araştırma kartı */
+#tpanel { position: fixed; right: 0; bottom: 0; width: 360px; z-index: 36; display: flex; flex-direction: column; background: var(--panel); border-left: 1px solid var(--line); box-shadow: var(--shadow); }
+#tpanel[hidden] { display: none; }
+.thead { display: flex; align-items: center; gap: 8px; padding: 8px 10px 8px 14px; border-bottom: 1px solid var(--line); }
+.thead .ttitle { flex: 1; font-weight: 600; }
+.tctl { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-bottom: 1px solid var(--line); }
+.tctl select { height: 30px; background: var(--panel2); border: 1px solid var(--line); border-radius: 6px; padding: 0 6px; }
+.tctl select[hidden], .tctl .btn[hidden] { display: none; }
+.tstatus { min-height: 20px; padding: 6px 14px 0; color: var(--muted); font-size: 12px; }
+.tout { flex: 1; min-height: 0; overflow: auto; padding: 10px 14px; white-space: pre-wrap; line-height: 1.5; user-select: text; outline: none; }
+.tfoot { display: flex; gap: 8px; padding: 8px 12px; border-top: 1px solid var(--line); }
+.wordhl { position: absolute; z-index: 4; background: var(--hl); outline: 2px solid var(--accent); border-radius: 2px; pointer-events: none; }
+#tcard { position: fixed; z-index: 100; width: 340px; max-height: 70vh; overflow: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow); }
+#tcard .tbody { padding: 10px 14px 12px; line-height: 1.45; }
+.tmean { margin-bottom: 8px; }
+.tpos { color: var(--accent); }
+.tsub { color: var(--muted); font-size: 12px; margin-top: 2px; }
+.tsrc { color: var(--muted); font-size: 11px; margin-top: 6px; }

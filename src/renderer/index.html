@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; script-src 'self'">
+<title>PDF-TURKİSHMAFİABOSS</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="word-doc.css">
+<link rel="stylesheet" href="word.css">
+<link rel="stylesheet" href="tools.css">
+</head>
+<body>
+<div id="tabbar"></div>
+<header id="top">
+  <div class="brand"><img class="logo" src="logo.png" alt=""><span id="docname">PDF-TURKİSHMAFİABOSS</span><span id="dirty" hidden>&#9679;</span></div>
+  <div class="group">
+    <button id="btnOpen" class="btn" title="A&#231; (Ctrl+O)">A&#231;</button>
+    <button id="btnSave" class="btn primary" title="Kaydet (Ctrl+S)" disabled>Kaydet</button>
+    <button id="btnSaveAs" class="btn" title="Farkl&#305; kaydet (Ctrl+Shift+S)" disabled>Farkl&#305; kaydet</button>
+  </div>
+  <div class="group">
+    <button id="btnUndo" class="btn icon" title="Geri al (Ctrl+Z)" disabled>&#8630;</button>
+    <button id="btnRedo" class="btn icon" title="&#304;leri al (Ctrl+Y)" disabled>&#8631;</button>
+  </div>
+  <div class="group seg" id="tools">
+    <button class="btn active" data-tool="para" title="Paragraf d&#252;zenle: metin sat&#305;r sonlar&#305;nda otomatik kayar">Paragraf</button>
+    <button class="btn" data-tool="line" title="Tek sat&#305;r / parça d&#252;zenle">Sat&#305;r</button>
+    <button class="btn" data-tool="annot" title="Vurgula, not, kalem, şekil, imza">Açıklama</button>
+    <button class="btn" data-tool="view" title="Sadece g&#246;r&#252;nt&#252;le">G&#246;r&#252;nt&#252;le</button>
+  </div>
+  <div class="group">
+    <button id="btnOcr" class="btn" title="Taranm&#305;&#351; sayfadaki yaz&#305;y&#305; tan&#305;" disabled>OCR</button>
+  </div>
+  <div class="spacer"></div>
+  <div class="group">
+    <button id="zoomOut" class="btn icon" title="Uzakla&#351; (Ctrl+-)">&#8722;</button>
+    <button id="zoomLabel" class="btn zoomlabel" title="S&#305;&#287;d&#305;r">100%</button>
+    <button id="zoomIn" class="btn icon" title="Yak&#305;nla&#351; (Ctrl++)">+</button>
+    <button id="btnTheme" class="btn icon" title="Tema">&#9788;</button>
+  </div>
+</header>
+
+<div id="fmtbar" class="fmtbar disabled">
+  <label>Yaz&#305; tipi <select id="fFamily"></select></label>
+  <label>Boyut <input id="fSize" type="number" min="3" max="200" step="0.5"></label>
+  <button id="fBold" class="btn icon" title="Kal&#305;n"><b>K</b></button>
+  <button id="fItalic" class="btn icon" title="&#304;talik"><i>&#304;</i></button>
+  <button id="fUnder" class="btn icon" title="Alt &#231;izgi"><u>A</u></button>
+  <label>Renk <input id="fColor" type="color" value="#000000"></label>
+  <div class="seg">
+    <button id="aLeft" class="btn icon active" title="Sola">&#8676;</button>
+    <button id="aCenter" class="btn icon" title="Ortala">&#8596;</button>
+    <button id="aRight" class="btn icon" title="Sa&#287;a">&#8677;</button>
+    <button id="aJust" class="btn icon" title="&#304;ki yana yasla">&#8801;</button>
+  </div>
+  <span class="hint" id="fmtHint">D&#252;zeltmek istedi&#287;in yaz&#305;ya t&#305;kla &middot; Enter: uygula &middot; Esc: vazge&#231;</span>
+</div>
+
+<div id="annobar" class="fmtbar annobar" hidden>
+  <div class="tgroup" id="atools"></div>
+  <div class="vsep"></div>
+  <div class="swatches" id="swatches"></div>
+  <input id="acolor" type="color" value="#ffe45c" title="Di&#287;er renk">
+  <label id="wlabel">Kal&#305;nl&#305;k <input id="awidth" type="range" min="1" max="12" step="0.5" value="2.5"></label>
+  <label id="tlabel" hidden>Boyut <input id="atextsize" type="number" min="4" max="200" value="14"></label>
+  <div class="vsep"></div>
+  <button id="aDel" class="btn" disabled title="Se&#231;ili a&#231;&#305;klamay&#305; sil (Delete)">Sil</button>
+  <button id="aEdit" class="btn" disabled title="Notu d&#252;zenle (&#231;ift t&#305;k)">Notu d&#252;zenle</button>
+  <span class="hint" id="ahint"></span>
+</div>
+
+<div id="banner" class="banner" hidden></div>
+
+<main id="main">
+  <div id="findbar" hidden>
+    <input id="findinput" type="text" placeholder="Belgede ara..." autocomplete="off" spellcheck="false">
+    <span id="findcount"></span>
+    <button id="findprev" class="fbtn" title="Önceki (Shift+Enter)">&#9650;</button>
+    <button id="findnext" class="fbtn" title="Sonraki (Enter)">&#9660;</button>
+    <label class="chk" title="Büyük/küçük harf ve aksan duyarlı ara"><input id="findexact" type="checkbox"> Tam eşleşme</label>
+    <button id="findclose" class="fbtn" title="Kapat (Esc)">&#10005;</button>
+  </div>
+  <aside id="side"><div id="thumbs"></div></aside>
+  <div id="sidegrip" title="Sola çekerek küçült / kapat (çift tık: kapat)"></div>
+  <button id="sideopen" title="Önizleme panelini aç" aria-label="Önizleme panelini aç" hidden>
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="8" height="12" rx="1.5"/><path d="M12.5 6l2.5 2-2.5 2"/></svg>
+  </button>
+  <section id="scroller">
+    <div id="pages"></div>
+    <div id="empty">
+      <div class="dropbox">
+        <div class="big">PDF'ini buraya b&#305;rak</div>
+        <div class="small">ya da <button id="btnOpen2" class="btn primary">Dosya a&#231;</button></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="busy" hidden><div class="spinner"></div><div id="busyText">&#304;&#351;leniyor...</div></div>
+<div id="toast" hidden></div>
+
+<dialog id="pwdlg">
+  <form method="dialog">
+    <h3>&#350;ifreli PDF</h3>
+    <input id="pwinput" type="password" placeholder="&#350;ifre" autocomplete="off">
+    <div class="row"><button value="cancel" class="btn">Vazge&#231;</button><button id="pwok" value="ok" class="btn primary">A&#231;</button></div>
+  </form>
+</dialog>
+
+<div id="ocrmenu" class="menu" hidden>
+  <button data-ocr="page">Bu sayfay&#305; tan&#305;</button>
+  <button data-ocr="all">T&#252;m sayfalar&#305; tan&#305;</button>
+</div>
+
+<div id="sigmenu" class="menu" hidden></div>
+
+<dialog id="sigdlg">
+  <h3>&#304;mza olu&#351;tur</h3>
+  <div class="tabs" id="sigtabs">
+    <button class="tab active" data-tab="draw">&#199;iz</button>
+    <button class="tab" data-tab="type">Yaz</button>
+    <button class="tab" data-tab="img">Resim</button>
+  </div>
+  <div class="tabbody" data-body="draw">
+    <canvas id="sigcanvas" width="1120" height="400"></canvas>
+    <div class="row left">
+      <span class="muted">Renk</span>
+      <span id="sigcolors"></span>
+      <button id="sigclear" class="btn">Temizle</button>
+    </div>
+  </div>
+  <div class="tabbody" data-body="type" hidden>
+    <input id="sigtext" type="text" placeholder="Ad&#305;n&#305; yaz" maxlength="40">
+    <div id="sigfonts"></div>
+    <canvas id="sigprev" width="1120" height="280"></canvas>
+  </div>
+  <div class="tabbody" data-body="img" hidden>
+    <button id="sigpick" class="btn primary">Resim se&#231;...</button>
+    <label class="chk"><input id="sigwhite" type="checkbox" checked> Beyaz arka plan&#305;n&#305; kald&#305;r</label>
+    <canvas id="sigimgprev" width="1120" height="320"></canvas>
+  </div>
+  <div class="row">
+    <button id="sigcancel" class="btn">Vazge&#231;</button>
+    <button id="sigsave" class="btn primary">Kaydet ve kullan</button>
+  </div>
+</dialog>
+
+<script src="app.js"></script>
+<script src="annot-ui.js"></script>
+<script src="search-ui.js"></script>
+<script src="sidepanel.js"></script>
+<script src="session.js"></script>
+<script src="word.js"></script>
+<script src="tools-ui.js"></script>
+<script src="theme-ui.js"></script>
+<script src="newdoc-ui.js"></script>
+<script src="games-ui.js"></script>
+</body>
+</html>

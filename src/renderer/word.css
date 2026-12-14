@@ -1,0 +1,36 @@
+/* Yazı (Word benzeri) editörü: mevcut uygulamanın renk/ölçü değişkenlerini kullanır */
+#wview { position: fixed; top: 40px; left: 0; right: 0; bottom: 0; z-index: 35; display: flex; flex-direction: column; background: var(--bg); }
+#wview[hidden] { display: none; }
+.wbar { flex: none; display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; min-height: 44px; padding: 6px 12px; background: var(--panel); border-bottom: 1px solid var(--line); }
+.wbar2 { background: var(--panel2); }
+.wbar .group[hidden] { display: none; }
+.wbar select, .wbar input[type=text] { height: 28px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 0 6px; color: var(--text); }
+.wbar select { max-width: 190px; }
+.wbar select.wfont { width: 170px; }
+.wbar input.wsize { width: 54px; text-align: center; }
+.wbar .wcol { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 7px; cursor: pointer; font-weight: 700; }
+.wbar .wcol:hover { background: var(--hover); }
+.wbar .wcol input[type=color] { position: absolute; left: 4px; right: 4px; bottom: 2px; width: auto; height: 5px; padding: 0; border: 0; background: none; cursor: pointer; opacity: 1; }
+.wbar .wcol input[type=color]::-webkit-color-swatch-wrapper { padding: 0; }
+.wbar .wcol input[type=color]::-webkit-color-swatch { border: 0; border-radius: 2px; }
+.wbar .seg { padding: 1px; }
+.wbar .seg .btn.icon { width: 28px; }
+
+#wscroll { flex: 1; min-height: 0; overflow: auto; background: var(--page-bg); padding: 22px 0 60px; }
+#wsheets { width: max-content; min-width: 100%; display: flex; flex-direction: column; align-items: center; }
+.wpage { flex: none; width: 794px; min-height: 1123px; padding: 96px; margin: 0 auto; background: #fff; color: #000; box-shadow: var(--shadow); outline: none; cursor: text; }
+.wpage[hidden] { display: none; }
+.wpage ::selection { background: #b7d3ff; }
+.wpage table td { min-width: 20px; }
+#wstatus { flex: none; display: flex; align-items: center; gap: 18px; height: 26px; padding: 0 14px; background: var(--panel); border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+#wstatus .hint { margin-left: auto; }
+
+/* editör açıkken PDF sekmesi etkin görünmesin */
+#tabbar.w-on .tabitem:not(.wtab).active { background: none; color: var(--muted); box-shadow: none; }
+#tabbar.w-on .tabitem:not(.wtab).active:hover { background: var(--hover); color: var(--text); }
+.tplus.wnew { margin-left: 0; }
+#wtblpop { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 8px; }
+#wtblpop button { width: auto; height: 30px; padding: 0 12px; text-align: center; }
+#wtblpop button.primary { background: var(--accent); color: #fff; }
+#wtblpop label { display: flex; align-items: center; gap: 5px; color: var(--muted); }
+#wtblpop input { width: 54px; height: 28px; padding: 0 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel2); color: var(--text); }
